@@ -1,0 +1,25 @@
+<h1>Editting Book</h1>
+
+<% if @book.errors.any? %>
+  <%= @book.errors.count %>error prohibited this book from being saved:
+  <ul>
+    <% @book.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with model: @book do |book| %>
+
+  <p>Title</p>
+  <%= book.text_field :title %>
+
+  <p>Body</p>
+  <%= book.text_area :body %>
+  
+  <p>
+  <%= book.submit 'Update Book' %></p>
+
+<% end %>
+
+<%= link_to 'Show', book_path(@book) %> | <%= link_to 'Back', books_path %>
